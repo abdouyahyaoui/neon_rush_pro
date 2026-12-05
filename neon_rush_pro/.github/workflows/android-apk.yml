@@ -1,3 +1,4 @@
+
 name: Build NEON RUSH PRO APK
 
 on:
@@ -12,6 +13,11 @@ jobs:
   build-apk:
     name: Build Android release APK
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: neon_rush_pro
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -47,6 +53,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: neon-rush-pro-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: neon_rush_pro/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
